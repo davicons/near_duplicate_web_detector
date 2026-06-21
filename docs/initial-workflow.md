@@ -14,18 +14,28 @@ No formulas, results, parameters, datasets, thresholds, metrics, or experimental
 6. Define requirements.
 7. Design the architecture.
 8. Create or update the functional project skeleton.
-9. Implement only an initial structural baseline.
+9. Implement an initial structural baseline before adding Tree Kernel functionality.
 
 ## Current Status
 
-The repository has an initial functional skeleton with Django REST Framework, PostgreSQL runtime configuration, Playwright capture service, BeautifulSoup/lxml DOM normalization, a structural baseline, persistence models, OpenAPI generation, and tests.
+The repository has a functional skeleton with Django REST Framework, PostgreSQL runtime configuration, Playwright capture service, BeautifulSoup/lxml DOM normalization, persistence models, OpenAPI generation, and tests.
 
-The next academic documentation task is to read and document the paper from the local source file before changing algorithms:
+Current implementation status:
+
+- The structural baseline is implemented as `structural_baseline_v1`.
+- Tree Kernel services are implemented as STK, SSTK, PTK, and a combined Tree Kernel service.
+- The comparison API exposes algorithm selection and currently defaults to `tree_kernel_combined_v1`.
+
+The next academic documentation task is to read and document the canonical paper source and reconcile the implemented algorithms with evidence-backed methodology:
 
 `docs/papers/source/paper-tree-kernels.pdf`
 
 Scientific documentation status is tracked in `docs/scientific-documentation.md`.
 
-## Constraint
+## Methodology Constraint
 
-Tree Kernels must not be implemented in the current phase. The current similarity method remains an initial structural baseline and must not be described as a Tree Kernel.
+The structural baseline must not be described as a Tree Kernel.
+
+The current Tree Kernel services must be documented as project implementation. They must not be presented as a full reproduction of the paper until the canonical source has been reviewed and the implementation has been checked against the paper's exact method.
+
+The paper's reported evaluation uses Tree Kernel similarity vectors with an SVM classifier. The current API uses direct threshold classification, which is an implementation decision.

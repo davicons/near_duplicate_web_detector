@@ -10,6 +10,12 @@ class DomNode:
     children: list["DomNode"] = field(default_factory=list)
     text: str = ""
 
+    def __hash__(self):
+        return id(self)
+
+    def __eq__(self, other):
+        return self is other
+
 
 class DomTreeParser(HTMLParser):
     VOID_TAGS = {

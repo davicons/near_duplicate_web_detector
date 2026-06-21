@@ -20,7 +20,7 @@ Corazza, A., Di Martino, S., Peron, A., & Starace, L. L. L. (2021). *Web Applica
 - Record page or section evidence for every extracted claim.
 - Distinguish clearly between original paper method, project adaptation, provisional baseline, proposed improvement, and future work.
 - Do not describe the provisional baseline as a Tree Kernel method.
-- Do not implement Tree Kernels in the current phase.
+- Clearly separate the implemented Tree Kernel services from the exact paper methodology.
 
 ## 1. Research Problem
 
@@ -162,18 +162,26 @@ Evidence:
 | Element | Evidence | Reproducibility Status | Notes |
 | --- | --- | --- | --- |
 | DOM-based state representation | Abstract | Supported | The paper uses tree-structured DOM representations. |
-| Tree Kernel method | Abstract | Not implemented | Future phase only. |
+| Tree Kernel functions | Sections 3.1 and 3.2 | Partially implemented | STK, SSTK, and PTK services exist in code. Canonical-source verification is still required. |
+| SVM classification workflow | Section 4.2 | Not implemented | The current project uses direct threshold classification instead of an SVM classifier. |
 | Near-duplicate classification categories | Abstract | Partially represented in API labels | The paper frames the task around near-duplicate detection. |
 
 ## 14. Project Adaptation
 
-The current project provides a Django REST Framework API skeleton, persistence models, DOM capture and normalization services, OpenAPI documentation, and a provisional structural baseline.
+The current project provides a Django REST Framework API skeleton, persistence models, DOM capture and normalization services, OpenAPI documentation, a structural baseline, and Tree Kernel similarity services.
 
 This section describes engineering adaptation only. It is not a claim about the paper method.
 
+Current implementation adaptation:
+
+- `structural_baseline_v1` is a project baseline and is not part of the paper method.
+- `tree_kernel_stk_v1`, `tree_kernel_sstk_v1`, and `tree_kernel_ptk_v1` implement Tree Kernel services in the project.
+- `tree_kernel_combined_v1` combines normalized kernel values and feeds threshold classification.
+- Direct threshold classification is an engineering decision. The paper reports SVM classification over similarity vectors.
+
 ## 15. Provisional Baseline
 
-The current baseline is structural and provisional. It uses implementation-level features to validate the architecture and tests before the final Tree Kernel method is designed.
+The structural baseline is provisional. It uses implementation-level features to validate the architecture and tests.
 
 It must not be called a Tree Kernel.
 
@@ -183,8 +191,8 @@ Pending complete paper analysis.
 
 ## 17. Future Work
 
-- Confirm and read the paper source.
+- Confirm and read the canonical paper source.
 - Complete evidence-backed methodology extraction.
-- Define reproducible algorithmic requirements.
-- Implement Tree Kernels only in a later phase.
+- Verify implemented Tree Kernel services against paper-supported definitions.
 - Calibrate thresholds with a labelled dataset.
+- Implement an SVM classifier workflow if the project aims to reproduce the paper's experimental procedure.

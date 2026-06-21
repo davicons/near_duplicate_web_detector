@@ -11,6 +11,7 @@ class SimilarityResult:
 
 
 class StructuralBaselineSimilarity:
+    name = "structural_baseline_v1"
     weights = {
         "tag_frequency": 0.25,
         "node_count": 0.15,

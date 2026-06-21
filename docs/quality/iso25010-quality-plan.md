@@ -1,8 +1,10 @@
 # ISO/IEC 25010:2023 Quality Plan
 
-This plan evaluates the first academic iteration of the near-duplicate web detector. The implementation is based on the paper "Web Application Testing: Using Tree Kernels to Detect Near-duplicate States in Automated Model Inference", but this iteration only includes a structural baseline and must not be described as a Tree Kernel implementation.
+This plan evaluates the current academic iteration of the near-duplicate web detector. The implementation is based on the paper "Web Application Testing: Using Tree Kernels to Detect Near-duplicate States in Automated Model Inference" and currently includes both a structural baseline and Tree Kernel similarity services.
 
-Final project objective: implement a Tree Kernel-based method to detect redundant web states and reduce unnecessary automated E2E tests. The present baseline is evaluated only as an intermediate implementation used to validate the API, persistence, normalization, and measurement workflow.
+Project objective: implement and evaluate a Tree Kernel-based method to detect redundant web states and reduce unnecessary automated E2E tests. The structural baseline remains available as an intermediate comparator used to validate the API, persistence, normalization, and measurement workflow.
+
+Methodology note: the current API classifies direct similarity scores with thresholds. The paper reports Tree Kernel similarity vectors used with an SVM classifier. Threshold-based classification is therefore evaluated here as a project implementation decision, not as a paper-reported experimental method.
 
 The indicators and formulae in this document are ISO/IEC 25010-oriented software quality indicators for this implementation. They are not presented as formulas, parameters, results, or experimental metrics from the paper unless explicitly stated with paper evidence.
 
@@ -38,13 +40,14 @@ Evidence:
 
 ## 2. Performance Efficiency
 
-Objective: measure processing cost for capture, DOM normalization, baseline feature extraction, and comparison.
+Objective: measure processing cost for capture, DOM normalization, similarity feature extraction, Tree Kernel computation, and comparison.
 
 Indicators:
 
 - Capture load time in milliseconds.
 - Normalization time in milliseconds.
-- Comparison time in milliseconds.
+- Structural baseline comparison time in milliseconds.
+- Tree Kernel comparison time in milliseconds.
 - Average comparison throughput = comparisons completed / elapsed seconds.
 
 Implementation quality formulae:
@@ -54,7 +57,7 @@ Implementation quality formulae:
 
 Tests:
 
-- Unit-level timing around normalization and comparison.
+- Unit-level timing around normalization, structural comparison, and Tree Kernel comparison.
 - Integration-level timing from URL capture metadata.
 
 Evidence:
@@ -62,9 +65,11 @@ Evidence:
 - `WebState.load_time_ms`
 - Future benchmark report under `docs/quality/`
 
-Current limitation:
+Current limitations:
 
 - This iteration stores capture load time but does not yet include automated performance benchmarks.
+- Tree Kernel runtime benchmarks are not yet automated.
+- Thresholds are not calibrated with a labelled dataset.
 
 ## 3. Reliability
 

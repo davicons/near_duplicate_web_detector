@@ -2,22 +2,21 @@
 
 Academic prototype based on the paper **"Web Application Testing: Using Tree Kernels to Detect Near-duplicate States in Automated Model Inference"** by Corazza, Di Martino, Peron, and Starace.
 
-This first iteration implements a Django REST Framework API and a structural baseline for DOM similarity. It does **not** implement real Tree Kernels, and Tree Kernels must not be implemented in the current phase.
+This iteration implements a Django REST Framework API for capturing, normalizing, comparing, and classifying web states. The current codebase includes both the original structural baseline and Tree Kernel similarity services.
 
 ## Project Objective
 
 Develop a Django REST Framework API that captures the DOM of web pages, normalizes it, represents it as a tree, compares two web states, and classifies them as `clone`, `near_duplicate`, or `distinct`.
 
-The final academic objective is to implement a Tree Kernel-based method for detecting redundant web states during automated model inference, with the purpose of reducing unnecessary automated E2E tests. The current structural baseline is temporary and exists only to validate the API, persistence model, normalization pipeline, and quality strategy before implementing real Tree Kernels.
+The academic objective is to implement a Tree Kernel-based method for detecting redundant web states during automated model inference, with the purpose of reducing unnecessary automated E2E tests.
 
-Current phase rule: do not implement Tree Kernels yet.
-Current implementation rule: implement only the initial structural baseline.
+Current implementation status: Tree Kernel services are present in code and are exposed through the comparison API. The structural baseline remains available as `structural_baseline_v1`.
 
 ## Scope
 
 - Capture web states from public HTTP/HTTPS URLs with Playwright.
 - Normalize HTML while preserving DOM parent-child structure.
-- Compare stored or captured states using a configurable structural baseline.
+- Compare stored or captured states using either the structural baseline or the implemented Tree Kernel services.
 - Classify results as `clone`, `near_duplicate`, or `distinct`.
 - Persist captured states and comparisons.
 
@@ -28,6 +27,7 @@ Current implementation rule: implement only the initial structural baseline.
 - `POST /api/v1/urls/compare/`
 - `GET /api/v1/states/`
 - `GET /api/v1/comparisons/`
+- `GET /` redirects to `/api/docs/`
 - `GET /api/schema/`
 - `GET /api/docs/`
 
@@ -55,7 +55,7 @@ Scientific documentation for this iteration is maintained in `docs/scientific-do
 
 ## Baseline
 
-The implemented baseline combines:
+The structural baseline is available as `structural_baseline_v1`. It combines:
 
 - tag frequency similarity;
 - node-count similarity;
@@ -71,9 +71,24 @@ Default provisional thresholds:
 
 These thresholds must be calibrated with a labelled dataset.
 
+## Tree Kernel Implementation
+
+The current implementation exposes the following algorithms:
+
+- `tree_kernel_combined_v1`: combined Tree Kernel score using STK, SSTK, and PTK components.
+- `tree_kernel_stk_v1`: Subtree Kernel.
+- `tree_kernel_sstk_v1`: Subset Tree Kernel.
+- `tree_kernel_ptk_v1`: Partial Tree Kernel.
+
+The API currently defaults to `tree_kernel_combined_v1` when no algorithm is supplied.
+
+Important methodology note: the paper describes Tree Kernel similarity vectors used as input features for an SVM classifier. The current project classifies direct similarity scores with configurable thresholds. That threshold-based classification is an engineering implementation decision, not a reported experimental procedure from the paper.
+
 ## Later Infrastructure Phase
 
 - Add a Dockerfile for the Django API.
 - Add Docker Compose services for the API and PostgreSQL.
 - Include Playwright browser installation in the container image.
 - Document containerized test and migration commands.
+- Calibrate thresholds with a labelled dataset.
+- Add an evidence-backed SVM classification workflow if the project aims to reproduce the paper more closely.

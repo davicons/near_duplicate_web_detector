@@ -71,3 +71,11 @@ VOLATILE_DOM_ATTRIBUTES = env_csv(
     "VOLATILE_DOM_ATTRIBUTES",
     "id,class,style,data-reactid,data-testid,aria-describedby",
 )
+
+TK_LAMBDA = env_float("TK_LAMBDA", 0.4)
+TK_MU = env_float("TK_MU", 0.4)
+TK_WEIGHTS_RAW = env_str("TK_WEIGHTS", "stk=0.33,sstk=0.33,ptk=0.34")
+TK_WEIGHTS = {
+    item.split("=")[0].strip(): float(item.split("=")[1].strip())
+    for item in TK_WEIGHTS_RAW.split(",")
+}

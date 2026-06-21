@@ -71,7 +71,7 @@ class ApiTests(TestCase):
 
         response = self.client.post(
             "/api/v1/states/compare/",
-            {"state_a_id": state_a.id, "state_b_id": state_b.id},
+            {"state_a_id": state_a.id, "state_b_id": state_b.id, "algorithm": "structural_baseline_v1"},
             format="json",
         )
 
@@ -84,7 +84,7 @@ class ApiTests(TestCase):
         state_b = self.create_state("<html><body><h1>B</h1></body></html>", "https://example.com/b")
         self.client.post(
             "/api/v1/states/compare/",
-            {"state_a_id": state_a.id, "state_b_id": state_b.id},
+            {"state_a_id": state_a.id, "state_b_id": state_b.id, "algorithm": "structural_baseline_v1"},
             format="json",
         )
 
@@ -100,6 +100,12 @@ class ApiTests(TestCase):
         response = self.client.get("/api/schema/")
 
         self.assertEqual(response.status_code, 200)
+
+    def test_root_redirects_to_api_docs(self):
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], "/api/docs/")
 
     def test_missing_state_comparison_returns_uniform_error(self):
         response = self.client.post(

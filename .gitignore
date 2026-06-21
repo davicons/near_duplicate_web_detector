@@ -1,12 +1,55 @@
 __pycache__/
 *.py[cod]
-*.sqlite3
-.env
+*$py.class
+
+# Virtual environments
 .venv/
 venv/
+env/
+ENV/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.sqlite3
+*.db
+
+# Django/media runtime output
 media/screenshots/*
 !media/screenshots/.gitkeep
+media/uploads/
+
+# Test, coverage, and generated reports
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# Generated API/schema files
 schema.yml
+schema.yaml
+openapi.yml
+openapi.yaml
+
+# Local paper/source copies
+docs/quality/*.pdf
+docs/papers/source/*.pdf
+
+# Local IDE/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local agent/tool state
+/.opencode/

@@ -33,23 +33,26 @@ Every scientific claim must include:
 
 | Category | Description | Current Status |
 | --- | --- | --- |
-| Original paper method | Method, algorithms, kernels, datasets, parameters, and results explicitly reported by the paper. | Pending complete paper reading. |
-| Project adaptation | Engineering adaptation implemented in this Django REST Framework project. | Initial API skeleton implemented. |
-| Provisional baseline | Initial structural method used only to validate the architecture before Tree Kernels. | Implemented as `structural_baseline_v1`. |
-| Proposed improvement | Improvements that may be derived after paper analysis. | Pending paper analysis. |
-| Future work | Deferred implementation and infrastructure tasks. | Docker/Compose, real Tree Kernels, calibration, and broader evaluation. |
+| Original paper method | Method, algorithms, kernels, datasets, parameters, and results explicitly reported by the paper. | Partially documented from abstract and local PDF excerpts; complete canonical-source review remains pending. |
+| Project adaptation | Engineering adaptation implemented in this Django REST Framework project. | Django REST Framework API, capture, normalization, persistence, OpenAPI, structural baseline, and Tree Kernel services implemented. |
+| Provisional baseline | Initial structural method used to validate the architecture. | Implemented as `structural_baseline_v1` and still available as an API option. |
+| Tree Kernel implementation | Project implementation of STK, SSTK, PTK, and a combined Tree Kernel service. | Implemented in code and exposed through the comparison API. |
+| Proposed improvement | Improvements that may be derived after paper analysis. | Dataset calibration, benchmark workflow, and SVM-based classification remain pending. |
+| Future work | Deferred implementation and infrastructure tasks. | Docker/Compose, labelled calibration, broader evaluation, and closer paper reproduction. |
 
 ## Current Scientific Scope
 
-The current iteration is limited to:
+The current implementation includes:
 
 - defining the research objective;
 - creating traceability rules;
 - creating the software skeleton;
-- implementing only a provisional structural baseline;
-- preparing the documentation structure for later paper extraction.
+- implementing a provisional structural baseline;
+- implementing Tree Kernel services for STK, SSTK, PTK, and a combined score;
+- exposing algorithm selection through the comparison API;
+- preparing the documentation structure for continued paper extraction.
 
-Tree Kernels are not implemented in this phase.
+Methodology boundary: the paper describes Tree Kernel similarity vectors used with an SVM classifier. The current API classifies direct similarity scores using configurable thresholds. That direct threshold classification is a project implementation decision, not a paper-reported evaluation procedure.
 
 ## Reproducible Elements Register
 
@@ -57,17 +60,20 @@ Tree Kernels are not implemented in this phase.
 | --- | --- | --- | --- |
 | DOM capture | Project adaptation | Not a paper claim in current docs. | Implemented with Playwright service. |
 | DOM normalization | Project adaptation | Not a paper claim in current docs. | Implemented with BeautifulSoup/lxml service. |
-| Structural baseline | Provisional baseline | Not paper method. | Implemented. |
-| Tree Kernel method | Original paper method / future work | Pending extraction from confirmed paper source. | Not implemented. |
-| Threshold calibration | Future work | Pending dataset and paper evidence. | Not implemented. |
+| Structural baseline | Provisional baseline | Not paper method. | Implemented as `structural_baseline_v1`. |
+| STK, SSTK, PTK services | Tree Kernel implementation / project adaptation | Paper identifies STK, SSTK, and PTK as the considered Tree Kernel functions. | Implemented in `services/similarity/tree_kernels.py`. |
+| Combined Tree Kernel score | Project adaptation | Paper combines Tree Kernel functions and DOM representation strategies into similarity vectors; the current direct combined score is an engineering adaptation. | Implemented as `tree_kernel_combined_v1`. |
+| Threshold classification | Project adaptation | Not the paper's reported SVM procedure. | Implemented with configurable thresholds; calibration required. |
+| SVM classifier workflow | Original paper method / future work | Paper reports SVM over Tree Kernel similarity vectors. | Not implemented. |
+| Threshold calibration | Future work | Pending labelled dataset and calibration procedure. | Not implemented. |
 
 ## Pending Scientific Tasks
 
 1. Place or confirm the paper at `docs/papers/source/paper-tree-kernels.pdf`.
-2. Read the complete paper.
+2. Read the complete canonical paper source.
 3. Extract methodology, algorithms, kernels, datasets, parameters, and results with page/section references.
-4. Update `docs/methodology-traceability.md` with evidence.
-5. Define reproducible elements that can be implemented without inventing unsupported details.
+4. Reconcile the implemented Tree Kernel services with evidence-backed formulas and limitations.
+5. Calibrate thresholds or implement an SVM workflow if the project goal is closer reproduction of the paper.
 
 The paper analysis document is `docs/papers/paper-analysis.md`.
 

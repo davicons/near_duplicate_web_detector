@@ -1,3 +1,5 @@
+from django.conf import settings
+
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.response import Response
@@ -11,7 +13,9 @@ from services.classification.thresholds import ThresholdClassifier
 from services.crawler.capture import CaptureError, CaptureService
 from services.crawler.security import UrlRejectedError, validate_public_http_url
 from services.dom.normalizer import DomNormalizer
+from services.similarity.combined_kernel import CombinedTreeKernel
 from services.similarity.structural_baseline import StructuralBaselineSimilarity
+from services.similarity.tree_kernels import PartialTreeKernel, SubsetTreeKernel, SubtreeKernel
 
 
 class ComparisonListView(APIView):
@@ -36,7 +40,7 @@ class StateCompareView(APIView):
                 status=status.HTTP_404_NOT_FOUND,
             )
 
-        comparison = _create_comparison(state_a, state_b)
+        comparison = _create_comparison(state_a, state_b, serializer.validated_data.get("algorithm", "tree_kernel_combined_v1"))
         return Response(ComparisonSerializer(comparison).data, status=status.HTTP_201_CREATED)
 
 
@@ -62,7 +66,7 @@ class UrlCompareView(APIView):
                 status=status.HTTP_502_BAD_GATEWAY,
             )
 
-        comparison = _create_comparison(state_a, state_b)
+        comparison = _create_comparison(state_a, state_b, serializer.validated_data.get("algorithm", "tree_kernel_combined_v1"))
         return Response(ComparisonSerializer(comparison).data, status=status.HTTP_201_CREATED)
 
 
@@ -81,8 +85,24 @@ def _capture_state(url):
     )
 
 
-def _create_comparison(state_a, state_b):
-    result = StructuralBaselineSimilarity().compare(state_a.normalized_dom, state_b.normalized_dom)
+def _get_similarity_service(algorithm):
+    services = {
+        "structural_baseline_v1": StructuralBaselineSimilarity(),
+        "tree_kernel_combined_v1": CombinedTreeKernel(
+            weights=settings.TK_WEIGHTS,
+            lambda_=settings.TK_LAMBDA,
+            mu=settings.TK_MU,
+        ),
+        "tree_kernel_stk_v1": SubtreeKernel(lambda_=settings.TK_LAMBDA),
+        "tree_kernel_sstk_v1": SubsetTreeKernel(lambda_=settings.TK_LAMBDA),
+        "tree_kernel_ptk_v1": PartialTreeKernel(lambda_=settings.TK_LAMBDA, mu=settings.TK_MU),
+    }
+    return services.get(algorithm, services["tree_kernel_combined_v1"])
+
+
+def _create_comparison(state_a, state_b, algorithm="tree_kernel_combined_v1"):
+    service = _get_similarity_service(algorithm)
+    result = service.compare(state_a.normalized_dom, state_b.normalized_dom)
     classifier = ThresholdClassifier()
     classification = classifier.classify(result.similarity)
     return Comparison.objects.create(
@@ -91,5 +111,6 @@ def _create_comparison(state_a, state_b):
         similarity=result.similarity,
         classification=classification,
         metrics=result.metrics,
+        algorithm=service.name,
         thresholds=classifier.thresholds,
     )
