@@ -2,7 +2,7 @@
 
 Academic prototype based on the paper **"Web Application Testing: Using Tree Kernels to Detect Near-duplicate States in Automated Model Inference"** by Corazza, Di Martino, Peron, and Starace.
 
-This iteration implements a Django REST Framework API for capturing, normalizing, comparing, and classifying web states. The current codebase includes both the original structural baseline and Tree Kernel similarity services.
+This iteration implements a Django REST Framework API for capturing, normalizing, comparing, and classifying web states. The current API defaults to the provisional structural baseline.
 
 ## Project Objective
 
@@ -10,13 +10,13 @@ Develop a Django REST Framework API that captures the DOM of web pages, normaliz
 
 The academic objective is to implement a Tree Kernel-based method for detecting redundant web states during automated model inference, with the purpose of reducing unnecessary automated E2E tests.
 
-Current implementation status: Tree Kernel services are present in code and are exposed through the comparison API. The structural baseline remains available as `structural_baseline_v1`.
+Current implementation status: the active default method is the structural baseline available as `structural_baseline_v1`.
 
 ## Scope
 
 - Capture web states from public HTTP/HTTPS URLs with Playwright.
 - Normalize HTML while preserving DOM parent-child structure.
-- Compare stored or captured states using either the structural baseline or the implemented Tree Kernel services.
+- Compare stored or captured states using the structural baseline.
 - Classify results as `clone`, `near_duplicate`, or `distinct`.
 - Persist captured states and comparisons.
 
@@ -71,18 +71,55 @@ Default provisional thresholds:
 
 These thresholds must be calibrated with a labelled dataset.
 
-## Tree Kernel Implementation
+## Demo local de paginas near-duplicate
 
-The current implementation exposes the following algorithms:
+Las paginas locales de demostracion estan en `demo_pages/` y permiten probar los casos `clone`, `near_duplicate` y `distinct` con el baseline estructural.
 
-- `tree_kernel_combined_v1`: combined Tree Kernel score using STK, SSTK, and PTK components.
-- `tree_kernel_stk_v1`: Subtree Kernel.
-- `tree_kernel_sstk_v1`: Subset Tree Kernel.
-- `tree_kernel_ptk_v1`: Partial Tree Kernel.
+Para capturar URLs locales, agrega manualmente en `.env` durante desarrollo:
 
-The API currently defaults to `tree_kernel_combined_v1` when no algorithm is supplied.
+```env
+ALLOW_LOCAL_CAPTURE=True
+```
 
-Important methodology note: the paper describes Tree Kernel similarity vectors used as input features for an SVM classifier. The current project classifies direct similarity scores with configurable thresholds. That threshold-based classification is an engineering implementation decision, not a reported experimental procedure from the paper.
+Esta opcion esta desactivada por defecto y solo se aplica si `DJANGO_DEBUG=True`.
+
+Levanta el servidor de paginas demo:
+
+```powershell
+cd C:\Users\RONALD\Desktop\near_duplicate_web_detector\demo_pages
+python -m http.server 9000
+```
+
+Levanta Django en otra terminal:
+
+```powershell
+cd C:\Users\RONALD\Desktop\near_duplicate_web_detector
+python manage.py runserver
+```
+
+Abre Swagger:
+
+```text
+http://127.0.0.1:8000/api/docs/
+```
+
+Endpoint recomendado:
+
+```text
+POST /api/v1/urls/compare/
+```
+
+Casos esperados:
+
+- `producto_laptop.html` vs `producto_laptop.html`: `clone`.
+- `producto_laptop.html` vs `producto_celular.html`: `near_duplicate`.
+- `producto_laptop.html` vs `carrito.html`: `distinct`.
+
+Consulta `demo_pages/README.md` para los payloads JSON completos.
+
+## Tree Kernel Methodology Note
+
+The paper describes Tree Kernel similarity vectors used as input features for an SVM classifier. This demo task does not implement real Tree Kernels and uses only the provisional structural baseline.
 
 ## Later Infrastructure Phase
 

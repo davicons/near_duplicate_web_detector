@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrito de compras | Demo Store</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --ink: #1f2933;
+      --muted: #687385;
+      --brand: #b45309;
+      --brand-dark: #7c2d12;
+      --line: #eadfd2;
+      --accent: #fff7ed;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #fff7ed 0%, var(--bg) 45%, #ffffff 100%);
+    }
+
+    .site-header {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(69, 45, 25, 0.06);
+    }
+
+    .header-content,
+    .cart-shell,
+    .footer-content {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 0;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    .main-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .cart-shell {
+      padding: 42px 0;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .cart-panel,
+    .summary-panel {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(91, 60, 28, 0.11);
+    }
+
+    .cart-panel {
+      overflow: hidden;
+    }
+
+    .cart-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 26px 28px;
+      border-bottom: 1px solid var(--line);
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -0.05em;
+    }
+
+    .cart-count {
+      color: var(--brand-dark);
+      font-weight: 800;
+    }
+
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .cart-table th,
+    .cart-table td {
+      padding: 18px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    .cart-table th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: #fffdf9;
+    }
+
+    .product-cell {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 230px;
+    }
+
+    .thumbnail {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 18px;
+      color: var(--brand-dark);
+      background: linear-gradient(135deg, #ffedd5, #fdba74);
+      font-weight: 900;
+      border: 1px solid #fed7aa;
+    }
+
+    .product-name {
+      display: block;
+      font-weight: 800;
+    }
+
+    .product-note {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .quantity-box {
+      width: 72px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+    }
+
+    .summary-panel {
+      padding: 26px;
+    }
+
+    .summary-panel h2 {
+      margin: 0 0 18px;
+      font-size: 1.35rem;
+    }
+
+    .summary-list {
+      display: grid;
+      gap: 14px;
+      margin: 0 0 24px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--muted);
+    }
+
+    .summary-row.total {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .checkout-button {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      padding: 15px 18px;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(180, 83, 9, 0.22);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .footer-content {
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 820px) {
+      .header-content,
+      .main-nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-panel {
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div class="brand">Demo Store</div>
+      <nav class="main-nav" aria-label="Navegacion principal">
+        <a href="producto_laptop.html">Laptop</a>
+        <a href="producto_celular.html">Celular</a>
+        <a href="#envios">Envios</a>
+        <a href="#ayuda">Ayuda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="cart-shell">
+    <section class="cart-layout" aria-labelledby="cart-title">
+      <article class="cart-panel">
+        <div class="cart-heading">
+          <h1 id="cart-title">Carrito de compras</h1>
+          <span class="cart-count">2 productos</span>
+        </div>
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th scope="col">Producto</th>
+              <th scope="col">Cantidad</th>
+              <th scope="col">Precio</th>
+              <th scope="col">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="product-cell">
+                  <div class="thumbnail">LP</div>
+                  <span>
+                    <span class="product-name">Laptop Pro 15</span>
+                    <span class="product-note">Equipo portatil</span>
+                  </span>
+                </div>
+              </td>
+              <td><input class="quantity-box" type="number" min="1" value="1" aria-label="Cantidad Laptop Pro 15"></td>
+              <td>S/ 4,899.00</td>
+              <td>S/ 4,899.00</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="product-cell">
+                  <div class="thumbnail">CX</div>
+                  <span>
+                    <span class="product-name">Celular Ultra X</span>
+                    <span class="product-note">Telefono inteligente</span>
+                  </span>
+                </div>
+              </td>
+              <td><input class="quantity-box" type="number" min="1" value="1" aria-label="Cantidad Celular Ultra X"></td>
+              <td>S/ 2,399.00</td>
+              <td>S/ 2,399.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <aside class="summary-panel" aria-labelledby="summary-title">
+        <h2 id="summary-title">Resumen</h2>
+        <dl class="summary-list">
+          <div class="summary-row">
+            <dt>Subtotal</dt>
+            <dd>S/ 7,298.00</dd>
+          </div>
+          <div class="summary-row">
+            <dt>IGV</dt>
+            <dd>S/ 1,313.64</dd>
+          </div>
+          <div class="summary-row total">
+            <dt>Total</dt>
+            <dd>S/ 8,611.64</dd>
+          </div>
+        </dl>
+        <button class="checkout-button" type="button">Finalizar compra</button>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">Demo Store - Carrito local para pruebas de estado distinct.</div>
+  </footer>
+</body>
+</html>

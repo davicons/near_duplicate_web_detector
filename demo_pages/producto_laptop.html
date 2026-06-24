@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laptop Pro 15 | Demo Store</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #172033;
+      --muted: #64748b;
+      --brand: #2457d6;
+      --brand-dark: #173f9f;
+      --line: #dbe4f0;
+      --soft: #eaf0ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 38%, #ffffff 100%);
+    }
+
+    .site-header {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+    }
+
+    .header-content,
+    .page-shell,
+    .footer-content {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 0;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    .main-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .page-shell {
+      padding: 42px 0;
+    }
+
+    .product-card {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(300px, 0.95fr);
+      gap: 36px;
+      align-items: stretch;
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(31, 58, 118, 0.12);
+    }
+
+    .image-placeholder {
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 24% 22%, rgba(255,255,255,0.78), transparent 18%),
+        linear-gradient(135deg, #d7e3ff, #7da2ff);
+      color: #123070;
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-align: center;
+      border: 1px solid #c6d6ff;
+    }
+
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .product-category {
+      width: fit-content;
+      padding: 7px 12px;
+      color: var(--brand-dark);
+      background: var(--soft);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.7rem);
+      letter-spacing: -0.06em;
+      line-height: 0.95;
+    }
+
+    .description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--brand);
+    }
+
+    .purchase-form {
+      display: grid;
+      gap: 14px;
+      max-width: 320px;
+    }
+
+    .quantity-label {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font: inherit;
+    }
+
+    .primary-action {
+      border: 0;
+      border-radius: 16px;
+      padding: 15px 18px;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(36, 87, 214, 0.24);
+    }
+
+    .reviews {
+      margin-top: 28px;
+      padding: 26px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+    }
+
+    .reviews h2 {
+      margin: 0 0 18px;
+      font-size: 1.35rem;
+    }
+
+    .review-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .review-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fbfdff;
+    }
+
+    .review-card strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .review-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .footer-content {
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 760px) {
+      .header-content,
+      .main-nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .product-card,
+      .review-list {
+        grid-template-columns: 1fr;
+      }
+
+      .image-placeholder {
+        min-height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div class="brand">Demo Store</div>
+      <nav class="main-nav" aria-label="Navegacion principal">
+        <a href="#catalogo">Catalogo</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#soporte">Soporte</a>
+        <a href="carrito.html">Carrito</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <article class="product-card" aria-labelledby="product-title">
+      <section class="product-media" aria-label="Imagen del producto">
+        <div class="image-placeholder">Laptop Pro 15</div>
+      </section>
+      <section class="product-info">
+        <span class="product-category">Computadoras</span>
+        <h1 id="product-title">Laptop Pro 15</h1>
+        <p class="description">Equipo portatil de alto rendimiento para desarrollo, diseno y trabajo academico con pantalla amplia y bateria de larga duracion.</p>
+        <div class="price" aria-label="Precio">S/ 4,899.00</div>
+        <form class="purchase-form" action="#" method="post">
+          <label class="quantity-label" for="quantity-laptop">
+            Cantidad
+            <input id="quantity-laptop" name="quantity" type="number" min="1" value="1">
+          </label>
+          <button class="primary-action" type="submit">Agregar al carrito</button>
+        </form>
+      </section>
+    </article>
+
+    <section class="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">Resenas de clientes</h2>
+      <ul class="review-list">
+        <li class="review-card">
+          <strong>Excelente para productividad</strong>
+          <p>La laptop inicia rapido y mantiene buen rendimiento con varias herramientas abiertas.</p>
+        </li>
+        <li class="review-card">
+          <strong>Pantalla muy nitida</strong>
+          <p>El panel permite trabajar comodo durante sesiones largas de programacion.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">Demo Store - Pagina local para pruebas de estados web.</div>
+  </footer>
+</body>
+</html>

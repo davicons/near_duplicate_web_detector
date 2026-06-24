@@ -40,7 +40,7 @@ class StateCompareView(APIView):
                 status=status.HTTP_404_NOT_FOUND,
             )
 
-        comparison = _create_comparison(state_a, state_b, serializer.validated_data.get("algorithm", "tree_kernel_combined_v1"))
+        comparison = _create_comparison(state_a, state_b, serializer.validated_data.get("algorithm", "structural_baseline_v1"))
         return Response(ComparisonSerializer(comparison).data, status=status.HTTP_201_CREATED)
 
 
@@ -66,7 +66,7 @@ class UrlCompareView(APIView):
                 status=status.HTTP_502_BAD_GATEWAY,
             )
 
-        comparison = _create_comparison(state_a, state_b, serializer.validated_data.get("algorithm", "tree_kernel_combined_v1"))
+        comparison = _create_comparison(state_a, state_b, serializer.validated_data.get("algorithm", "structural_baseline_v1"))
         return Response(ComparisonSerializer(comparison).data, status=status.HTTP_201_CREATED)
 
 
@@ -100,7 +100,7 @@ def _get_similarity_service(algorithm):
     return services.get(algorithm, services["tree_kernel_combined_v1"])
 
 
-def _create_comparison(state_a, state_b, algorithm="tree_kernel_combined_v1"):
+def _create_comparison(state_a, state_b, algorithm="structural_baseline_v1"):
     service = _get_similarity_service(algorithm)
     result = service.compare(state_a.normalized_dom, state_b.normalized_dom)
     classifier = ThresholdClassifier()

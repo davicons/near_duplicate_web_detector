@@ -2,6 +2,8 @@ import ipaddress
 import socket
 from urllib.parse import urlparse
 
+from django.conf import settings
+
 
 class UrlRejectedError(ValueError):
     pass
@@ -16,15 +18,23 @@ def validate_public_http_url(url):
 
     host = parsed.hostname.strip().lower()
     if host == "localhost" or host.endswith(".localhost"):
+        if _allow_local_capture():
+            return url
         raise UrlRejectedError("Localhost URLs are not allowed.")
 
     try:
         ip = ipaddress.ip_address(host)
+        if ip.is_loopback and _allow_local_capture():
+            return url
         _reject_private_ip(ip)
     except ValueError:
         _reject_resolved_private_ips(host)
 
     return url
+
+
+def _allow_local_capture():
+    return bool(getattr(settings, "DEBUG", False) and getattr(settings, "ALLOW_LOCAL_CAPTURE", False))
 
 
 def _reject_resolved_private_ips(host):
