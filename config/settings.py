@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     "apps.webstates",
     "apps.comparisons",
     "apps.quality",
+    "detector",
 ]
 
 MIDDLEWARE = [

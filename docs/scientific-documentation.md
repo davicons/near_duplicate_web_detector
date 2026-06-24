@@ -63,6 +63,7 @@ Methodology boundary: the paper describes Tree Kernel similarity vectors used wi
 | Structural baseline | Provisional baseline | Not paper method. | Implemented as `structural_baseline_v1`. |
 | STK, SSTK, PTK services | Tree Kernel implementation / project adaptation | Paper identifies STK, SSTK, and PTK as the considered Tree Kernel functions. | Implemented in `services/similarity/tree_kernels.py`. |
 | Combined Tree Kernel score | Project adaptation | Paper combines Tree Kernel functions and DOM representation strategies into similarity vectors; the current direct combined score is an engineering adaptation. | Implemented as `tree_kernel_combined_v1`. |
+| 9-component Tree Kernel vector | Project adaptation | Paper motivates similarity vectors over DOM representations and Tree Kernel functions. | Implemented as `tree_kernel_vector:v2`; SVM classification is not implemented in this phase. |
 | Threshold classification | Project adaptation | Not the paper's reported SVM procedure. | Implemented with configurable thresholds; calibration required. |
 | SVM classifier workflow | Original paper method / future work | Paper reports SVM over Tree Kernel similarity vectors. | Not implemented. |
 | Threshold calibration | Future work | Pending labelled dataset and calibration procedure. | Not implemented. |
