@@ -29,6 +29,7 @@ class KernelVectorTests(SimpleTestCase):
         for value in result["similarity_vector"].values():
             self.assertGreaterEqual(value, 0.0)
             self.assertLessEqual(value, 1.0)
+        self.assertEqual(result["implementation_limits"]["max_tree_nodes"], 400)
 
     def test_only_body_no_scripts_representation_removes_scripts(self):
         result = compute_tree_kernel_vector(

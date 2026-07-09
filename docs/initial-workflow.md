@@ -24,7 +24,10 @@ Current implementation status:
 
 - The structural baseline is implemented as `structural_baseline_v1`.
 - Tree Kernel services are implemented as STK, SSTK, PTK, and a combined Tree Kernel service.
-- The comparison API exposes algorithm selection and currently defaults to `tree_kernel_combined_v1`.
+- The comparison API exposes algorithm selection and currently defaults to `structural_baseline_v1`.
+- `tree_kernel_vector:v2` generates a 9-component vector from 3 DOM representations and 3 kernel-style similarities.
+- `svm_classifier:v3` imports labelled pairs, persists feature vectors, trains an SVM, stores a joblib artifact, and exposes prediction.
+- The current local SVM artifact was trained from 61 DS pairs hydrated from live URLs because the included external `.db` files do not contain original DOM snapshots.
 
 The next academic documentation task is to read and document the canonical paper source and reconcile the implemented algorithms with evidence-backed methodology:
 
@@ -38,4 +41,4 @@ The structural baseline must not be described as a Tree Kernel.
 
 The current Tree Kernel services must be documented as project implementation. They must not be presented as a full reproduction of the paper until the canonical source has been reviewed and the implementation has been checked against the paper's exact method.
 
-The paper's reported evaluation uses Tree Kernel similarity vectors with an SVM classifier. The current API uses direct threshold classification, which is an implementation decision.
+The paper's reported evaluation uses Tree Kernel similarity vectors with an SVM classifier. The current project implements an SVM adaptation over persisted vectors, while the comparison API still supports direct threshold classification as an implementation decision.

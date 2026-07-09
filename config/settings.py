@@ -62,6 +62,7 @@ USE_TZ = True
 STATIC_URL = "static/"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
+SVM_CLASSIFIER_MODEL_PATH = BASE_DIR / "artifacts" / "models" / "svm_classifier_v3.joblib"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

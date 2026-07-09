@@ -10,7 +10,8 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "Near Duplicate Web Detector API",
     "DESCRIPTION": (
         "Academic API for capturing, normalizing, comparing, and classifying web states. "
-        "The current implementation exposes a structural baseline; real Tree Kernels are a future iteration."
+        "The current implementation exposes a structural baseline, Tree Kernel-inspired vector generation, "
+        "and an SVM classifier workflow over persisted vectors."
     ),
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,

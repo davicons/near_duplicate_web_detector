@@ -1,1 +1,4 @@
 python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+
+
+python manage.py compare_pages data/samples/page_a.html data/samples/page_c_near_duplicate.html --mode tree_kernel_vector
